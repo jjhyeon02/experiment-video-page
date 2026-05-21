@@ -587,13 +587,7 @@ submitButton.addEventListener("click", async () => {
   if (!videoCompleted && !testMode) return;
 
   submitButton.disabled = true;
-  submitButton.textContent = "다음 설문으로 이동 중입니다...";
-
-  // 로컬 테스트용: Netlify Form 저장을 건너뛰고 바로 구글폼으로 이동
-  if (window.location.protocol === "file:") {
-    window.location.href = googleFormUrl;
-    return;
-  }
+  submitButton.textContent = "기록 저장 중입니다...";
 
   try {
     await submitToNetlify();
@@ -603,6 +597,7 @@ submitButton.addEventListener("click", async () => {
     submitButton.disabled = false;
     submitButton.textContent = "다음 설문으로 이동";
   }
+});
 });
 
     disableSubmitButton();
